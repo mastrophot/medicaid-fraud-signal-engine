@@ -1,0 +1,475 @@
+{
+  "generated_at": "2026-02-26T07:25:45Z",
+  "tool_version": "0.1.0",
+  "total_providers_scanned": 13,
+  "total_providers_flagged": 10,
+  "signal_counts": {
+    "excluded_provider": 1,
+    "billing_outlier": 1,
+    "rapid_escalation": 1,
+    "workforce_impossibility": 1,
+    "shared_official": 5,
+    "geographic_implausibility": 1
+  },
+  "flagged_providers": [
+    {
+      "npi": "4444444444",
+      "provider_name": "IMPOSSIBLE ORG",
+      "entity_type": "organization",
+      "taxonomy_code": "TAX3",
+      "state": "FL",
+      "enumeration_date": "2020-01-01",
+      "total_paid_all_time": 200000.0,
+      "total_claims_all_time": 2000,
+      "total_unique_beneficiaries_all_time": 200,
+      "signals": [
+        {
+          "signal_type": "workforce_impossibility",
+          "severity": "high",
+          "evidence": {
+            "peak_month": "2024-06-01",
+            "peak_month_claims": 2000.0,
+            "peak_month_total_paid": 200000.0,
+            "implied_claims_per_provider_hour": 11.363636363636363
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 94400.0,
+      "fca_relevance": {
+        "claim_type": "Monthly claims volume implies impossible clinical throughput.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(B)",
+        "suggested_next_steps": [
+          "Reconstruct operational capacity (staffing schedules vs submitted claim volume).",
+          "Request encounter-level timestamps for peak month claims.",
+          "Compare claim cadence against plausible treatment duration by HCPCS mix."
+        ]
+      }
+    },
+    {
+      "npi": "3333333333",
+      "provider_name": "GROWTH RAPID",
+      "entity_type": "individual",
+      "taxonomy_code": "TAX2",
+      "state": "TX",
+      "enumeration_date": "2023-06-01",
+      "total_paid_all_time": 25100.0,
+      "total_claims_all_time": 100,
+      "total_unique_beneficiaries_all_time": 50,
+      "signals": [
+        {
+          "signal_type": "rapid_escalation",
+          "severity": "medium",
+          "evidence": {
+            "enumeration_date": "2023-06-01",
+            "first_claim_month": "2024-01-01",
+            "peak_rolling_3m_growth_rate_pct": 400.0,
+            "monthly_paid_first_12_months": [
+              {
+                "month": "2024-01-01",
+                "total_paid": 100.0
+              },
+              {
+                "month": "2024-02-01",
+                "total_paid": 500.0
+              },
+              {
+                "month": "2024-03-01",
+                "total_paid": 2500.0
+              },
+              {
+                "month": "2024-04-01",
+                "total_paid": 10000.0
+              },
+              {
+                "month": "2024-05-01",
+                "total_paid": 12000.0
+              }
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 13000.0,
+      "fca_relevance": {
+        "claim_type": "Newly enumerated provider shows abnormal early billing growth pattern.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(A)",
+        "suggested_next_steps": [
+          "Validate onboarding and credentialing timeline against first billed services.",
+          "Request month-level chart audits during high-growth periods.",
+          "Cross-check rendering provider roster changes during escalation window."
+        ]
+      }
+    },
+    {
+      "npi": "2222222222",
+      "provider_name": "ALPHA SMITH",
+      "entity_type": "individual",
+      "taxonomy_code": "TAX1",
+      "state": "NY",
+      "enumeration_date": "2020-01-01",
+      "total_paid_all_time": 100000.0,
+      "total_claims_all_time": 120,
+      "total_unique_beneficiaries_all_time": 50,
+      "signals": [
+        {
+          "signal_type": "billing_outlier",
+          "severity": "high",
+          "evidence": {
+            "provider_total_paid": 100000.0,
+            "peer_median": 1650.0,
+            "peer_p99": 97053.99999999997,
+            "ratio_to_peer_median": 60.60606060606061
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 2946.0,
+      "fca_relevance": {
+        "claim_type": "Provider billing materially exceeds peer benchmark for taxonomy and state.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(A)",
+        "suggested_next_steps": [
+          "Obtain peer-adjusted utilization benchmark report for same taxonomy and state.",
+          "Request clinical documentation sample for top-dollar HCPCS claims.",
+          "Review referral and ownership relationships for abnormal claim concentration."
+        ]
+      }
+    },
+    {
+      "npi": "1111111111",
+      "provider_name": "JANE DOE",
+      "entity_type": "individual",
+      "taxonomy_code": "207Q00000X",
+      "state": "CA",
+      "enumeration_date": "2019-01-01",
+      "total_paid_all_time": 2200.0,
+      "total_claims_all_time": 44,
+      "total_unique_beneficiaries_all_time": 22,
+      "signals": [
+        {
+          "signal_type": "excluded_provider",
+          "severity": "critical",
+          "evidence": {
+            "exclusion_date": "2020-01-01",
+            "exclusion_type": "1128",
+            "total_paid_after_exclusion": 2200.0
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 2200.0,
+      "fca_relevance": {
+        "claim_type": "Excluded provider appears to continue billing Medicaid after exclusion.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(A)",
+        "suggested_next_steps": [
+          "Verify exclusion timeline in LEIE against claim month chronology.",
+          "Request claim-level detail and servicing location for post-exclusion claims.",
+          "Subpoena payer remittance detail to confirm settlement amounts by claim line."
+        ]
+      }
+    },
+    {
+      "npi": "5555555550",
+      "provider_name": "SHELL0",
+      "entity_type": "organization",
+      "taxonomy_code": "TAX4",
+      "state": "NJ",
+      "enumeration_date": "2022-01-01",
+      "total_paid_all_time": 250000.0,
+      "total_claims_all_time": 300,
+      "total_unique_beneficiaries_all_time": 100,
+      "signals": [
+        {
+          "signal_type": "shared_official",
+          "severity": "medium",
+          "evidence": {
+            "authorized_official": "JOHN SHARED",
+            "npi_count": 5,
+            "combined_total_paid": 1250000.0,
+            "npi_totals": [
+              {
+                "npi": "5555555550",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555552",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555551",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555553",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555554",
+                "total_paid": 250000.0
+              }
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 0.0,
+      "fca_relevance": {
+        "claim_type": "Multiple NPIs linked to same controlling official suggest coordinated billing network.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(C)",
+        "suggested_next_steps": [
+          "Map corporate relationships among NPIs under the shared official.",
+          "Trace bank/payment flows for entities linked to the official.",
+          "Review overlapping addresses, tax IDs, and beneficiary overlap across entities."
+        ]
+      }
+    },
+    {
+      "npi": "5555555552",
+      "provider_name": "SHELL2",
+      "entity_type": "organization",
+      "taxonomy_code": "TAX4",
+      "state": "NJ",
+      "enumeration_date": "2022-01-01",
+      "total_paid_all_time": 250000.0,
+      "total_claims_all_time": 300,
+      "total_unique_beneficiaries_all_time": 100,
+      "signals": [
+        {
+          "signal_type": "shared_official",
+          "severity": "medium",
+          "evidence": {
+            "authorized_official": "JOHN SHARED",
+            "npi_count": 5,
+            "combined_total_paid": 1250000.0,
+            "npi_totals": [
+              {
+                "npi": "5555555550",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555552",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555551",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555553",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555554",
+                "total_paid": 250000.0
+              }
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 0.0,
+      "fca_relevance": {
+        "claim_type": "Multiple NPIs linked to same controlling official suggest coordinated billing network.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(C)",
+        "suggested_next_steps": [
+          "Map corporate relationships among NPIs under the shared official.",
+          "Trace bank/payment flows for entities linked to the official.",
+          "Review overlapping addresses, tax IDs, and beneficiary overlap across entities."
+        ]
+      }
+    },
+    {
+      "npi": "5555555551",
+      "provider_name": "SHELL1",
+      "entity_type": "organization",
+      "taxonomy_code": "TAX4",
+      "state": "NJ",
+      "enumeration_date": "2022-01-01",
+      "total_paid_all_time": 250000.0,
+      "total_claims_all_time": 300,
+      "total_unique_beneficiaries_all_time": 100,
+      "signals": [
+        {
+          "signal_type": "shared_official",
+          "severity": "medium",
+          "evidence": {
+            "authorized_official": "JOHN SHARED",
+            "npi_count": 5,
+            "combined_total_paid": 1250000.0,
+            "npi_totals": [
+              {
+                "npi": "5555555550",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555552",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555551",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555553",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555554",
+                "total_paid": 250000.0
+              }
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 0.0,
+      "fca_relevance": {
+        "claim_type": "Multiple NPIs linked to same controlling official suggest coordinated billing network.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(C)",
+        "suggested_next_steps": [
+          "Map corporate relationships among NPIs under the shared official.",
+          "Trace bank/payment flows for entities linked to the official.",
+          "Review overlapping addresses, tax IDs, and beneficiary overlap across entities."
+        ]
+      }
+    },
+    {
+      "npi": "5555555553",
+      "provider_name": "SHELL3",
+      "entity_type": "organization",
+      "taxonomy_code": "TAX4",
+      "state": "NJ",
+      "enumeration_date": "2022-01-01",
+      "total_paid_all_time": 250000.0,
+      "total_claims_all_time": 300,
+      "total_unique_beneficiaries_all_time": 100,
+      "signals": [
+        {
+          "signal_type": "shared_official",
+          "severity": "medium",
+          "evidence": {
+            "authorized_official": "JOHN SHARED",
+            "npi_count": 5,
+            "combined_total_paid": 1250000.0,
+            "npi_totals": [
+              {
+                "npi": "5555555550",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555552",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555551",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555553",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555554",
+                "total_paid": 250000.0
+              }
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 0.0,
+      "fca_relevance": {
+        "claim_type": "Multiple NPIs linked to same controlling official suggest coordinated billing network.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(C)",
+        "suggested_next_steps": [
+          "Map corporate relationships among NPIs under the shared official.",
+          "Trace bank/payment flows for entities linked to the official.",
+          "Review overlapping addresses, tax IDs, and beneficiary overlap across entities."
+        ]
+      }
+    },
+    {
+      "npi": "5555555554",
+      "provider_name": "SHELL4",
+      "entity_type": "organization",
+      "taxonomy_code": "TAX4",
+      "state": "NJ",
+      "enumeration_date": "2022-01-01",
+      "total_paid_all_time": 250000.0,
+      "total_claims_all_time": 300,
+      "total_unique_beneficiaries_all_time": 100,
+      "signals": [
+        {
+          "signal_type": "shared_official",
+          "severity": "medium",
+          "evidence": {
+            "authorized_official": "JOHN SHARED",
+            "npi_count": 5,
+            "combined_total_paid": 1250000.0,
+            "npi_totals": [
+              {
+                "npi": "5555555550",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555552",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555551",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555553",
+                "total_paid": 250000.0
+              },
+              {
+                "npi": "5555555554",
+                "total_paid": 250000.0
+              }
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 0.0,
+      "fca_relevance": {
+        "claim_type": "Multiple NPIs linked to same controlling official suggest coordinated billing network.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(C)",
+        "suggested_next_steps": [
+          "Map corporate relationships among NPIs under the shared official.",
+          "Trace bank/payment flows for entities linked to the official.",
+          "Review overlapping addresses, tax IDs, and beneficiary overlap across entities."
+        ]
+      }
+    },
+    {
+      "npi": "6666666666",
+      "provider_name": "HEALTH HOME",
+      "entity_type": "individual",
+      "taxonomy_code": "TAX5",
+      "state": "CA",
+      "enumeration_date": "2021-01-01",
+      "total_paid_all_time": 6000.0,
+      "total_claims_all_time": 120,
+      "total_unique_beneficiaries_all_time": 5,
+      "signals": [
+        {
+          "signal_type": "geographic_implausibility",
+          "severity": "medium",
+          "evidence": {
+            "state": "CA",
+            "month": "2024-07-01",
+            "claims_count": 120.0,
+            "unique_beneficiaries": 5.0,
+            "ub_claim_ratio": 0.041666666666666664,
+            "flagged_hcpcs_codes": [
+              "G0151"
+            ]
+          }
+        }
+      ],
+      "estimated_overpayment_usd": 0.0,
+      "fca_relevance": {
+        "claim_type": "Home-health billing concentration suggests implausible repeated claims patterns.",
+        "statute_reference": "31 U.S.C. section 3729(a)(1)(G)",
+        "suggested_next_steps": [
+          "Audit beneficiary-level service logs for flagged home-health HCPCS codes.",
+          "Verify visit documentation and practitioner assignment for repeated claims.",
+          "Compare claimed visit frequency against patient care plans."
+        ]
+      }
+    }
+  ]
+}

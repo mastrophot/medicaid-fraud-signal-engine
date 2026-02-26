@@ -1,0 +1,6 @@
+# pytest
+......                                                                   [100%]
+6 passed in 0.61s
+
+# smoke run
+fraud report written: /Users/maximbutrik/Documents/New project/medicaid-fraud-engine/submission/fraud_signals.json
